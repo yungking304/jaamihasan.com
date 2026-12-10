@@ -91,6 +91,26 @@ jaamihasan.com/
 └── README.md      ← this file
 ```
 
+## Adding to Visuals (photos, video, YouTube)
+
+Everything on `visuals.html` is built from two lists at the top of `assets/js/visuals.js`.
+
+**YouTube:** add a line to `YOUTUBE`:
+```js
+{ url: 'https://youtu.be/VIDEO_ID', title: 'Title', role: 'Shot & edited', body: 'Sony a7 III', lens: 'Tamron 28-75mm F2.8 Di III', note: 'One line on the shoot.' },
+```
+The YouTube section and tab appear on their own once the list has an entry.
+
+**Photos and clips:** run the helper on the original file. It reads the camera specs,
+writes web-sized copies into `assets/visuals/`, and prints an entry to paste into `MEDIA`:
+```bash
+python3 tools/add_media.py "/Volumes/Crucial X6/Portfolio/DSC01234.JPG" --title "Shot name"
+python3 tools/add_media.py "/Volumes/Crucial X6/Portfolio/C0300.MP4" --title "Clip name" --start 12
+python3 tools/add_media.py "/Volumes/Crucial X6/Portfolio/C0301.MP4" --slowmo   # 60/120fps -> 23.976p
+```
+Add a `note` line describing the shot. Sony video files don't record the lens, so add `lens` by hand.
+Keep each video under 100 MB (GitHub's limit); the helper's 1080p encode keeps a 2-minute clip near 45 MB.
+
 ## Updating the site
 
 Any time you push changes to the `main` branch, GitHub Pages redeploys automatically in ~60 seconds.

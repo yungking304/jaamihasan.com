@@ -1,0 +1,233 @@
+/* Visuals page.
+   To add work: run `python3 tools/add_media.py <file>` and paste what it prints into MEDIA,
+   or add a YouTube link to YOUTUBE. Everything on the page is built from these two lists. */
+
+// YouTube: paste the video link (or just its ID). Everything else is optional.
+const YOUTUBE = [
+  // { url: 'https://youtu.be/VIDEO_ID', title: 'Video title', role: 'Shot & edited', body: 'Sony a7 III', lens: 'Sony FE 28-75mm f/2.8', note: 'One line on the shoot.' },
+];
+
+const MEDIA = [
+  { type: 'video', id: 'c0049', title: 'Mic Check — Studio Performance',
+    note: 'Single-camera performance piece in a blacked-out room. One key light, the black wall left to fall off to near-black, the subject framed for a vertical crop as well.',
+    src: 'assets/visuals/video/c0049.mp4', loop: 'assets/visuals/video/c0049-loop.mp4', poster: 'assets/visuals/video/c0049.jpg',
+    body: 'Sony a7 III', sensor: 'Full frame', res: '4K UHD · 3840×2160', fps: '29.97p', codec: 'XAVC S · H.264 · 4:2:0 8-bit',
+    bitrate: '100 Mbps', profile: 'Rec.709', duration: 108.1, date: '2023-02-25' },
+  { type: 'video', id: 'c0061', title: 'Daylight Performance — Music Video',
+    note: 'Run-and-gun music video coverage in hard spring daylight: wide, medium and detail inserts from one body, cut-ready at 24p.',
+    src: 'assets/visuals/video/c0061.mp4', loop: 'assets/visuals/video/c0061-loop.mp4', poster: 'assets/visuals/video/c0061.jpg',
+    body: 'Sony a6000', sensor: 'APS-C', res: '1080p · 1920×1080', fps: '23.976p', codec: 'XAVC S · H.264 · 4:2:0 8-bit',
+    bitrate: '50 Mbps', duration: 132.1, date: '2021-03-21' },
+  { type: 'video', id: 'c0245', title: 'Collector Shelf — 120fps Product B-roll',
+    note: 'Slow push across a collectibles display, shot at 120fps in a flat picture profile for grading latitude. Shown here ungraded, straight from the camera.',
+    src: 'assets/visuals/video/c0245.mp4', loop: 'assets/visuals/video/c0245-loop.mp4', poster: 'assets/visuals/video/c0245.jpg',
+    body: 'Sony a7 III', sensor: 'Full frame', res: '1080p · 1920×1080', fps: '119.88p', codec: 'XAVC S · H.264 · 4:2:0 8-bit',
+    bitrate: '100 Mbps', slowmo: '119.88p conformed to 23.976p (5× slower)', profile: 'Flat picture profile · ungraded', duration: 13.5, date: '2024-08-30' },
+
+  { type: 'photo', id: 'dsc00637', title: 'Brick & Plaid',
+    note: 'Late-afternoon light raking across a painted brick wall. Stopped down to ƒ/4 to keep the chain, hood and texture sharp.',
+    src: 'assets/visuals/photos/dsc00637.jpg', thumb: 'assets/visuals/photos/dsc00637-sm.jpg', w: 6000, h: 4000,
+    body: 'Sony a7 III', sensor: 'Full frame', lens: 'Tamron 28-75mm F2.8 Di III', focal: 51, focal35: 51, aperture: 4, shutter: '1/200', iso: 100, date: '2024-02-03' },
+  { type: 'photo', id: 'dsc00205', title: 'Rooftop Whites',
+    note: 'Top-floor parking deck at golden hour. 1/2000 to hold the highlights in the all-white outfits against open sky.',
+    src: 'assets/visuals/photos/dsc00205.jpg', thumb: 'assets/visuals/photos/dsc00205-sm.jpg', w: 4000, h: 6000,
+    body: 'Sony a6000', sensor: 'APS-C', lens: 'Sony FE 50mm F1.8', focal: 50, focal35: 75, aperture: 4.5, shutter: '1/2000', iso: 100, date: '2018-11-23' },
+  { type: 'photo', id: 'dsc00040', title: 'Lakeside, Two-Up',
+    note: 'Layered portrait: one subject sharp in the foreground, the second held soft behind, with the water as a clean backdrop.',
+    src: 'assets/visuals/photos/dsc00040.jpg', thumb: 'assets/visuals/photos/dsc00040-sm.jpg', w: 6000, h: 4000,
+    body: 'Sony a6000', sensor: 'APS-C', lens: 'Sony FE 50mm F1.8', focal: 50, focal35: 75, aperture: 4, shutter: '1/160', iso: 160, date: '2018-10-27' },
+  { type: 'photo', id: 'dsc00077', title: 'The Lineup',
+    note: 'Three-person group on the waterfront, backlit with the sun behind the trees, exposed for skin.',
+    src: 'assets/visuals/photos/dsc00077.jpg', thumb: 'assets/visuals/photos/dsc00077-sm.jpg', w: 6000, h: 4000,
+    body: 'Sony a6000', sensor: 'APS-C', lens: 'Sony FE 50mm F1.8', focal: 50, focal35: 75, aperture: 4, shutter: '1/160', iso: 200, date: '2018-10-27' },
+  { type: 'photo', id: 'dsc00169', title: 'Autumn Bench',
+    note: 'Seated duo against fall color. Short telephoto compression pulls the foliage in behind them.',
+    src: 'assets/visuals/photos/dsc00169.jpg', thumb: 'assets/visuals/photos/dsc00169-sm.jpg', w: 6000, h: 4000,
+    body: 'Sony a6000', sensor: 'APS-C', lens: 'Sony FE 50mm F1.8', focal: 50, focal35: 75, aperture: 4, shutter: '1/160', iso: 160, date: '2018-11-23' },
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = matchMedia('(hover:hover)').matches;
+const fNum = a => 'ƒ/' + (+a).toString();
+const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+const fmtDur = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const mp = (w, h) => Math.round(w * h / 1e6) + 'MP';
+const shortBody = b => (b || '').replace('Sony ', '');
+const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : null); };
+
+/* ---------- header stats + HUD timecode ---------- */
+const photos = MEDIA.filter(m => m.type === 'photo'), videos = MEDIA.filter(m => m.type === 'video');
+const yts = YOUTUBE.map(y => ({ ...y, vid: ytId(y.url || y.id) })).filter(y => y.vid);
+const bodies = new Set(MEDIA.map(m => m.body).concat(yts.map(y => y.body)).filter(Boolean));
+const lenses = new Set(MEDIA.map(m => m.lens).concat(yts.map(y => y.lens)).filter(Boolean));
+$('#vhStats').innerHTML = [
+  yts.length && [yts.length, 'YouTube'], [videos.length, 'Films'], [photos.length, 'Stills'], [bodies.size, 'Bodies'], lenses.size && [lenses.size, 'Lenses'],
+].filter(Boolean).map(([n, l]) => `<div><b>${String(n).padStart(2, '0')}<em>.</em></b><span>${l}</span></div>`).join('');
+
+const hv = $('.vh-video'), tc = $('#hudTc');
+$('.vh-hud').innerHTML = '<span class="rec">REC</span><span id="hudTc">00:00:00:00</span><span>1080p</span><span>30p</span><span>King J Production</span>';
+if (motionOK) { hv.play().catch(() => {}); } else hv.removeAttribute('loop');
+(function tick() {
+  const t = hv.currentTime || 0, f = Math.floor((t % 1) * 30), s = Math.floor(t);
+  const el = $('#hudTc'); if (el) el.textContent = `00:00:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+  if (motionOK) requestAnimationFrame(tick);
+})();
+
+/* ---------- build sections ---------- */
+let n = 1;
+if (yts.length) {
+  $('#youtube').hidden = false; $('[data-f=youtube]').hidden = false; n++;
+  $('#ytGrid').innerHTML = yts.map((y, i) => `
+    <div class="card-w reveal" data-delay="${i % 2}">
+      <button class="tile-v yt" data-yt="${esc(y.vid)}" aria-label="Play ${esc(y.title || 'video')} on YouTube">
+        <img src="https://i.ytimg.com/vi/${esc(y.vid)}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(y.vid)}/hqdefault.jpg'">
+        <span class="corners"></span><span class="ytlogo"></span>
+        <span class="hud top"><span class="rec">YOUTUBE</span>${y.role ? `<span class="badge">${esc(y.role)}</span>` : ''}</span>
+      </button>
+      <div class="meta"><h3>${esc(y.title || '')}</h3>${y.body ? `<small>${esc(shortBody(y.body))}${y.lens ? ' · ' + esc(y.lens) : ''}</small>` : ''}</div>
+      ${y.note ? `<p class="sp-note" style="margin-top:8px">${esc(y.note)}</p>` : ''}
+    </div>`).join('');
+  document.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
+    if (b.querySelector('iframe')) return;
+    b.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
+  }));
+}
+$('#motion .n').textContent = String(n++).padStart(2, '0');
+$('#stills .n').textContent = String(n).padStart(2, '0');
+
+$('#moGrid').innerHTML = videos.map((v, i) => `
+  <div class="card-w reveal" data-delay="${i % 2}">
+    <button class="tile-v vid" data-i="${MEDIA.indexOf(v)}" aria-label="Open ${esc(v.title)}">
+      <img src="${v.poster}" alt="${esc(v.title)}" loading="lazy">
+      <video muted playsinline loop preload="none" data-src="${v.loop}"></video>
+      <span class="corners"></span><span class="play"></span>
+      <span class="hud top"><span class="rec">${esc(v.fps)}</span><span class="badge">${esc(v.res.split(' ·')[0])}</span></span>
+      <span class="hud bot"><span class="g">${esc(shortBody(v.body))}</span><span>${esc(v.codec.split(' · ')[0])}</span><span>${esc(v.bitrate)}</span>${v.slowmo ? '<span class="g">SLOW-MO</span>' : ''}<span>${fmtDur(v.duration)}</span></span>
+    </button>
+    <div class="meta"><h3>${esc(v.title)}</h3><small>${esc(shortBody(v.body))} · ${esc(v.fps)} · ${fmtDate(v.date)}</small></div>
+  </div>`).join('');
+
+// first landscape is featured wide; portraits stand tall beside it
+$('#stGrid').innerHTML = photos.map((p, i) => `
+  <div class="card-w reveal ${p.h > p.w ? 'tall' : i === 0 || p.feature ? 'feat' : ''}" data-delay="${i % 2}">
+    <button class="tile-v" data-i="${MEDIA.indexOf(p)}" aria-label="Open ${esc(p.title)}">
+      <img src="${p.thumb}" alt="${esc(p.title)}" width="${p.w}" height="${p.h}" loading="lazy">
+      <span class="corners"></span>
+      <span class="hud top"><span class="ttl">${esc(p.title)}</span><span class="badge">${fmtDate(p.date)}</span></span>
+      <span class="hud bot"><span class="g">${esc(shortBody(p.body))}</span><span>${p.focal}mm</span><span>${fNum(p.aperture)}</span><span>${esc(p.shutter)}</span><span>ISO ${p.iso}</span></span>
+    </button>
+  </div>`).join('');
+
+/* kit: built from what the files say was used */
+const kitMap = {};
+MEDIA.forEach(m => { if (!m.body) return; (kitMap[m.body] ||= { sensor: m.sensor, n: 0, lens: new Set() }); kitMap[m.body].n++; if (m.lens) kitMap[m.body].lens.add(m.lens); });
+const lensMap = {};
+MEDIA.forEach(m => { if (m.lens) { (lensMap[m.lens] ||= []).push(m.focal); } });
+$('#kit').innerHTML = `
+  <div><div class="num">Kit</div><h2>What it was shot on</h2>
+  <p>Pulled from the metadata of the files on this page, not from a wish list. Started on an APS-C a6000 with a fast 50, moved to the full-frame a7 III for 4K and 120fps.</p></div>
+  <div class="kit-list">
+    ${Object.entries(kitMap).map(([b, k]) => `<div class="kit-item"><small>Body</small><b>${esc(b)}</b><span>${esc(k.sensor)} · ${k.n} piece${k.n > 1 ? 's' : ''} here</span></div>`).join('')}
+    ${Object.entries(lensMap).map(([l, f]) => `<div class="kit-item"><small>Lens</small><b>${esc(l)}</b><span>Used at ${[...new Set(f)].map(x => x + 'mm').join(', ')}</span></div>`).join('')}
+  </div>`;
+
+/* ---------- hover / in-view previews ---------- */
+if (!canHover) $('#moLead').textContent = 'Clips roll as you scroll. Tap for the full clip and its spec sheet.';
+function setPlaying(btn, on) {
+  const v = btn.querySelector('video'); if (!v) return;
+  if (on) { if (!v.src) v.src = v.dataset.src; v.play().then(() => btn.classList.add('playing')).catch(() => {}); }
+  else { v.pause(); btn.classList.remove('playing'); }
+}
+document.querySelectorAll('.tile-v.vid').forEach(b => {
+  if (!motionOK) return;
+  if (canHover) { b.addEventListener('mouseenter', () => setPlaying(b, true)); b.addEventListener('mouseleave', () => setPlaying(b, false)); }
+});
+if (motionOK && !canHover && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => setPlaying(e.target, e.intersectionRatio > .6)), { threshold: [0, .6, 1] });
+  document.querySelectorAll('.tile-v.vid').forEach(b => io.observe(b));
+}
+
+/* ---------- filter tabs ---------- */
+document.querySelectorAll('.vtabs button').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.vtabs button').forEach(x => x.setAttribute('aria-selected', x === t));
+  const f = t.dataset.f;
+  document.querySelectorAll('.vsec[data-kind]').forEach(s => {
+    const empty = s.dataset.kind === 'youtube' && !yts.length;
+    s.hidden = empty || (f !== 'all' && s.dataset.kind !== f);
+  });
+  $('.kit-sec').hidden = f !== 'all';
+  const top = $('.vtabs-wrap').getBoundingClientRect().top + scrollY - 58;
+  if (scrollY > top) scrollTo({ top, behavior: motionOK ? 'smooth' : 'auto' });
+}));
+
+/* ---------- lightbox with spec sheet ---------- */
+const lb = $('#lb'), stage = $('#lbStage'), spec = $('#lbSpec');
+let cur = -1, lastFocus = null;
+
+function iris(a) {
+  const r = Math.max(5, Math.min(36, 42 * 1.4 / a)), pts = [];
+  for (let k = 0; k < 7; k++) { const t = k / 7 * Math.PI * 2 - Math.PI / 2 + .2; pts.push((48 + r * Math.cos(t)).toFixed(1) + ',' + (48 + r * Math.sin(t)).toFixed(1)); }
+  return `<svg class="iris" viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="irisGlow"><stop offset="0" stop-color="#fff3d2"/><stop offset="1" stop-color="#d4a64a"/></radialGradient></defs>
+    <circle class="blades" cx="48" cy="48" r="42"/>${[...Array(7)].map((_, k) => `<line x1="48" y1="48" x2="${48 + 42 * Math.cos(k / 7 * 6.283)}" y2="${48 + 42 * Math.sin(k / 7 * 6.283)}" stroke="rgba(240,207,134,.18)"/>`).join('')}
+    <polygon class="hole" points="${pts.join(' ')}"/><circle class="ring" cx="48" cy="48" r="44"/></svg>`;
+}
+function flScale(f, eq) {
+  const lo = Math.log(12), hi = Math.log(200), pos = x => ((Math.log(x) - lo) / (hi - lo) * 100).toFixed(1) + '%';
+  return `<div class="fl-scale"><div>FOCAL LENGTH</div><div class="bar"><span class="mk" style="left:${pos(f)}"></span>${eq && eq !== f ? `<span class="mk eq" style="left:${pos(eq)}"></span>` : ''}</div>
+    <div class="ticks"><span>12</span><span>24</span><span>35</span><span>50</span><span>85</span><span>135</span><span>200</span></div>
+    <div class="lg"><span><i style="background:var(--gold2)"></i>${f}mm actual</span>${eq && eq !== f ? `<span><i style="background:var(--teal)"></i>${eq}mm equiv.</span>` : ''}</div></div>`;
+}
+const row = (k, v) => v ? `<li><span>${k}</span><b>${esc(v)}</b></li>` : '';
+
+function render(i) {
+  const m = MEDIA[i]; cur = i;
+  if (m.type === 'photo') {
+    stage.innerHTML = `<img src="${m.src}" alt="${esc(m.title)}">`;
+    spec.innerHTML = `<div class="sp-kicker">Still · Spec sheet</div><div class="sp-title">${esc(m.title)}</div><div class="sp-sub">${esc(m.body)} · ${fmtDate(m.date)}</div>
+      ${m.note ? `<p class="sp-note">${esc(m.note)}</p>` : ''}
+      <div class="sp-tri"><div><b>${fNum(m.aperture)}</b><span>Aperture</span></div><div><b>${esc(m.shutter)}</b><span>Shutter</span></div><div><b>${m.iso}</b><span>ISO</span></div></div>
+      <div class="sp-viz">${iris(m.aperture)}${flScale(m.focal, m.focal35)}</div>
+      <ul class="sp-rows">${row('Body', m.body)}${row('Sensor', m.sensor)}${row('Lens', m.lens)}${row('Focal', m.focal35 && m.focal35 !== m.focal ? `${m.focal}mm (${m.focal35}mm full-frame equiv.)` : m.focal + 'mm')}
+      ${row('Exposure', `${fNum(m.aperture)} · ${m.shutter}s · ISO ${m.iso}`)}${row('Resolution', `${m.w}×${m.h} · ${mp(m.w, m.h)}`)}${row('Captured', fmtDate(m.date))}</ul>`;
+  } else {
+    stage.innerHTML = `<video src="${m.src}" poster="${m.poster}" controls playsinline ${motionOK ? 'autoplay' : ''}></video>`;
+    spec.innerHTML = `<div class="sp-kicker">Motion · Spec sheet</div><div class="sp-title">${esc(m.title)}</div><div class="sp-sub">${esc(m.body)} · ${fmtDate(m.date)}</div>
+      ${m.note ? `<p class="sp-note">${esc(m.note)}</p>` : ''}
+      <div class="sp-tri"><div><b>${esc(m.res.split(' ·')[0].replace(' UHD', ''))}</b><span>Resolution</span></div><div><b>${esc(m.fps)}</b><span>Frame rate</span></div><div><b>${esc(m.bitrate.replace(' Mbps', ''))}</b><span>Mbps</span></div></div>
+      <ul class="sp-rows">${row('Body', m.body)}${row('Sensor', m.sensor)}${row('Lens', m.lens)}${row('Format', m.res)}${row('Frame rate', m.fps)}${row('Slow motion', m.slowmo)}
+      ${row('Codec', m.codec)}${row('Bitrate', m.bitrate)}${row('Picture', m.profile)}${row('Runtime', fmtDur(m.duration) + (m.slowmo ? ' (real time)' : ''))}${row('Captured', fmtDate(m.date))}</ul>
+      <p class="sp-count">Web playback is a 1080p re-encode. Originals are camera files.</p>`;
+  }
+  spec.insertAdjacentHTML('beforeend', `<div class="sp-count">${String(i + 1).padStart(2, '0')} / ${String(MEDIA.length).padStart(2, '0')} · ← → to browse · Esc to close</div>`);
+}
+function openLb(i) {
+  lastFocus = document.activeElement;
+  document.querySelectorAll('.tile-v.playing').forEach(b => setPlaying(b, false));
+  render(i); lb.hidden = false; document.body.classList.add('lb-on');
+  requestAnimationFrame(() => lb.classList.add('open')); $('.lb-x').focus();
+}
+function closeLb() {
+  lb.classList.remove('open'); document.body.classList.remove('lb-on');
+  setTimeout(() => { lb.hidden = true; stage.innerHTML = ''; }, 300);
+  lastFocus && lastFocus.focus();
+}
+const step = d => render((cur + d + MEDIA.length) % MEDIA.length);
+document.querySelectorAll('.tile-v[data-i]').forEach(b => b.addEventListener('click', () => openLb(+b.dataset.i)));
+$('.lb-x').addEventListener('click', closeLb);
+$('.lb-nav.prev').addEventListener('click', () => step(-1));
+$('.lb-nav.next').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb || e.target === stage) closeLb(); });
+addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'Tab') { // keep focus inside the viewer
+    const f = [...lb.querySelectorAll('button,video,iframe')].filter(x => !x.hidden);
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
