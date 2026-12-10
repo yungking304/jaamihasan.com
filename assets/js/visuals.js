@@ -92,7 +92,7 @@ if (yts.length) {
       <button class="tile-v yt" data-yt="${esc(y.vid)}" aria-label="Play ${esc(y.title || 'video')} on YouTube">
         <img src="https://i.ytimg.com/vi/${esc(y.vid)}/maxresdefault.jpg" alt="" loading="lazy" data-ytthumb>
         <span class="corners"></span><span class="ytlogo"></span>
-        <span class="hud top"><span class="rec">YOUTUBE</span>${y.credits && y.credits.length >= 6 ? '<span class="badge">Song + video · end to end</span>' : y.role ? `<span class="badge">${esc(y.role)}</span>` : ''}</span>
+        <span class="hud top"><span class="rec">YOUTUBE</span><span>${i === 0 ? '<span class="badge feat-b">★ Featured</span> ' : ''}${y.credits && y.credits.length >= 6 ? '<span class="badge">Song + video · end to end</span>' : y.role ? `<span class="badge">${esc(y.role)}</span>` : ''}</span></span>
       </button>
       <div class="meta"><h3>${esc(y.title || '')}${y.artist ? ` <span class="artist">${esc(y.artist)}</span>` : ''}</h3>${y.body ? `<small>${esc(shortBody(y.body))}${y.lens ? ' · ' + esc(y.lens) : ''}</small>` : ''}</div>
       ${y.credits ? `<div class="chips-s credits">${y.credits.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
@@ -119,7 +119,7 @@ $('#moGrid').innerHTML = videos.map((v, i) => `
       <img src="${v.poster}" alt="${esc(v.title)}" loading="lazy">
       <video muted playsinline loop preload="none" data-src="${v.loop}"></video>
       <span class="corners"></span><span class="play"></span>
-      <span class="hud top"><span class="rec">${esc(v.fps)}</span><span class="badge">${esc(v.res.split(' ·')[0])}</span></span>
+      <span class="hud top"><span class="rec">${esc(v.fps)}</span><span>${i === 0 ? '<span class="badge feat-b">★ Featured</span> ' : ''}<span class="badge">${esc(v.res.split(' ·')[0])}</span></span></span>
       <span class="hud bot"><span class="g">${esc(shortBody(v.body))}</span><span>${esc(v.codec.split(' · ')[0])}</span><span>${esc(v.bitrate)}</span>${v.slowmo ? '<span class="g">SLOW-MO</span>' : ''}<span>${fmtDur(v.duration)}</span></span>
     </button>
     <div class="meta"><h3>${esc(v.title)}</h3><small>${esc(shortBody(v.body))} · ${esc(v.fps)} · ${fmtDate(v.date)}</small></div>
