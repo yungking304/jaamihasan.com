@@ -15,7 +15,8 @@ It's also a deliberate engineering exercise: a multi-page, Apple-style site with
 | `hq-tour.html` | Interactive, click-anything walkthrough of **Business HQ**, my Cloudflare-Workers dashboard — a working replica with mocked data |
 | `career.html` | Experience, certifications, and selected QA/automation work |
 | `development.html` | Apps & software |
-| `music.html` · `visuals.html` | King J beats, photo & video |
+| `music.html` | King J beats |
+| `visuals.html` | Photo & video gallery: every still and clip shows the body, lens and exposure behind it, plus embedded YouTube work |
 | `tap/` | Short link for the NFC networking card → `jaamihasan.com/tap` |
 | `hq-privacy.html` · `hq-terms.html` · `privacy.html` | Policy pages required for App Store / API integrations |
 
@@ -44,6 +45,23 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
+## Adding to Visuals (photos, video, YouTube)
+
+Everything on `visuals.html` is built from two lists at the top of `assets/js/visuals.js`.
+
+**YouTube:** add a line to `YOUTUBE`. The YouTube section and tab appear on their own once the list has an entry.
+```js
+{ url: 'https://youtu.be/VIDEO_ID', title: 'Title', role: 'Shot & edited', body: 'Sony a7 III', lens: 'Tamron 28-75mm F2.8 Di III', note: 'One line on the shoot.' },
+```
+
+**Photos and clips:** run the helper on the original file. It reads the camera specs, writes web-sized copies into `assets/visuals/`, and prints an entry to paste into `MEDIA`:
+```bash
+python3 tools/add_media.py "/Volumes/Crucial X6/Portfolio/DSC01234.JPG" --title "Shot name"
+python3 tools/add_media.py "/Volumes/Crucial X6/Portfolio/C0300.MP4" --title "Clip name" --start 12
+python3 tools/add_media.py "/Volumes/Crucial X6/Portfolio/C0301.MP4" --slowmo   # 60/120fps -> 23.976p
+```
+Add a `note` describing the shot. Sony video files don't record the lens, so add `lens` by hand. Keep each video under 100 MB (GitHub's limit); the helper's 1080p encode keeps a 2-minute clip near 45 MB.
+
 ## Layout
 
 ```
@@ -53,9 +71,11 @@ python3 -m http.server 8000
 ├── hq-tour.html          # Business HQ interactive demo
 ├── career.html · about.html · development.html · music.html · visuals.html
 ├── assets/
-│   ├── css/  home.css · inner.css · hq-tour.css
-│   ├── js/   home.js  · inner.js  · hq-tour.js
-│   └── img/
+│   ├── css/  home.css · inner.css · hq-tour.css · visuals.css
+│   ├── js/   home.js  · inner.js  · hq-tour.js · visuals.js
+│   ├── img/
+│   └── visuals/          # web copies of photos and clips for visuals.html
+├── tools/add_media.py    # reads camera specs, makes web copies for visuals.html
 ├── tap/                  # /tap short link
 └── CNAME                 # custom domain for GitHub Pages
 ```
