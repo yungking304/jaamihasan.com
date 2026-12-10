@@ -15,16 +15,16 @@ const YOUTUBE = [
 ];
 
 const MEDIA = [
-  { type: 'video', id: 'c0049', title: 'Mic Check — Studio Performance',
-    note: 'Single-camera performance piece in a blacked-out room. One key light, the black wall left to fall off to near-black, the subject framed for a vertical crop as well.',
-    src: 'assets/visuals/video/c0049.mp4', loop: 'assets/visuals/video/c0049-loop.mp4', poster: 'assets/visuals/video/c0049.jpg',
-    body: 'Sony a7 III', sensor: 'Full frame', res: '4K UHD · 3840×2160', fps: '29.97p', codec: 'XAVC S · H.264 · 4:2:0 8-bit',
-    bitrate: '100 Mbps', profile: 'Rec.709', duration: 108.1, date: '2023-02-25' },
   { type: 'video', id: 'c0061', title: 'Daylight Performance — Music Video',
     note: 'Run-and-gun music video coverage in hard spring daylight: wide, medium and detail inserts from one body, cut-ready at 24p.',
     src: 'assets/visuals/video/c0061.mp4', loop: 'assets/visuals/video/c0061-loop.mp4', poster: 'assets/visuals/video/c0061.jpg',
     body: 'Sony a6000', sensor: 'APS-C', res: '1080p · 1920×1080', fps: '23.976p', codec: 'XAVC S · H.264 · 4:2:0 8-bit',
-    bitrate: '50 Mbps', duration: 132.1, date: '2021-03-21' },
+    bitrate: '50 Mbps', audio: 'Beat: “Destiny” (140 BPM) · prod. King J · performance vocals removed', duration: 132.1, date: '2021-03-21' },
+  { type: 'video', id: 'c0049', title: 'Mic Check — Studio Performance',
+    note: 'Single-camera performance piece in a blacked-out room. One key light, the black wall left to fall off to near-black, the subject framed for a vertical crop as well.',
+    src: 'assets/visuals/video/c0049.mp4', loop: 'assets/visuals/video/c0049-loop.mp4', poster: 'assets/visuals/video/c0049.jpg',
+    body: 'Sony a7 III', sensor: 'Full frame', res: '4K UHD · 3840×2160', fps: '29.97p', codec: 'XAVC S · H.264 · 4:2:0 8-bit',
+    bitrate: '100 Mbps', profile: 'Rec.709', audio: 'Muted for the web (explicit lyrics)', duration: 108.1, date: '2023-02-25' },
   { type: 'video', id: 'c0245', title: 'Collector Shelf — 120fps Product B-roll',
     note: 'Slow push across a collectibles display, shot at 120fps in a flat picture profile for grading latitude. Shown here ungraded, straight from the camera.',
     src: 'assets/visuals/video/c0245.mp4', loop: 'assets/visuals/video/c0245-loop.mp4', poster: 'assets/visuals/video/c0245.jpg',
@@ -92,7 +92,7 @@ if (yts.length) {
       <button class="tile-v yt" data-yt="${esc(y.vid)}" aria-label="Play ${esc(y.title || 'video')} on YouTube">
         <img src="https://i.ytimg.com/vi/${esc(y.vid)}/maxresdefault.jpg" alt="" loading="lazy" data-ytthumb>
         <span class="corners"></span><span class="ytlogo"></span>
-        <span class="hud top"><span class="rec">YOUTUBE</span>${y.credits && y.credits.length >= 6 ? '<span class="badge">Song + video · end to end</span>' : y.role ? `<span class="badge">${esc(y.role)}</span>` : ''}</span>
+        <span class="hud top"><span class="rec">YOUTUBE</span><span>${i === 0 ? '<span class="badge feat-b">★ Featured</span> ' : ''}${y.credits && y.credits.length >= 6 ? '<span class="badge">Song + video · end to end</span>' : y.role ? `<span class="badge">${esc(y.role)}</span>` : ''}</span></span>
       </button>
       <div class="meta"><h3>${esc(y.title || '')}${y.artist ? ` <span class="artist">${esc(y.artist)}</span>` : ''}</h3>${y.body ? `<small>${esc(shortBody(y.body))}${y.lens ? ' · ' + esc(y.lens) : ''}</small>` : ''}</div>
       ${y.credits ? `<div class="chips-s credits">${y.credits.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
@@ -119,7 +119,7 @@ $('#moGrid').innerHTML = videos.map((v, i) => `
       <img src="${v.poster}" alt="${esc(v.title)}" loading="lazy">
       <video muted playsinline loop preload="none" data-src="${v.loop}"></video>
       <span class="corners"></span><span class="play"></span>
-      <span class="hud top"><span class="rec">${esc(v.fps)}</span><span class="badge">${esc(v.res.split(' ·')[0])}</span></span>
+      <span class="hud top"><span class="rec">${esc(v.fps)}</span><span>${i === 0 ? '<span class="badge feat-b">★ Featured</span> ' : ''}<span class="badge">${esc(v.res.split(' ·')[0])}</span></span></span>
       <span class="hud bot"><span class="g">${esc(shortBody(v.body))}</span><span>${esc(v.codec.split(' · ')[0])}</span><span>${esc(v.bitrate)}</span>${v.slowmo ? '<span class="g">SLOW-MO</span>' : ''}<span>${fmtDur(v.duration)}</span></span>
     </button>
     <div class="meta"><h3>${esc(v.title)}</h3><small>${esc(shortBody(v.body))} · ${esc(v.fps)} · ${fmtDate(v.date)}</small></div>
@@ -213,7 +213,7 @@ function render(i) {
       ${m.note ? `<p class="sp-note">${esc(m.note)}</p>` : ''}
       <div class="sp-tri"><div><b>${esc(m.res.split(' ·')[0].replace(' UHD', ''))}</b><span>Resolution</span></div><div><b>${esc(m.fps)}</b><span>Frame rate</span></div><div><b>${esc(m.bitrate.replace(' Mbps', ''))}</b><span>Mbps</span></div></div>
       <ul class="sp-rows">${row('Body', m.body)}${row('Sensor', m.sensor)}${row('Lens', m.lens)}${row('Format', m.res)}${row('Frame rate', m.fps)}${row('Slow motion', m.slowmo)}
-      ${row('Codec', m.codec)}${row('Bitrate', m.bitrate)}${row('Picture', m.profile)}${row('Runtime', fmtDur(m.duration) + (m.slowmo ? ' (real time)' : ''))}${row('Captured', fmtDate(m.date))}</ul>
+      ${row('Codec', m.codec)}${row('Bitrate', m.bitrate)}${row('Picture', m.profile)}${row('Audio', m.audio)}${row('Runtime', fmtDur(m.duration) + (m.slowmo ? ' (real time)' : ''))}${row('Captured', fmtDate(m.date))}</ul>
       <p class="sp-count">Web playback is a 1080p re-encode. Originals are camera files.</p>`;
   }
   spec.insertAdjacentHTML('beforeend', `<div class="sp-count">${String(i + 1).padStart(2, '0')} / ${String(MEDIA.length).padStart(2, '0')} · ← → to browse · Esc to close</div>`);
