@@ -6,12 +6,12 @@
 const ALL_IN = ['Shot', 'Edited', 'Produced', 'Recorded', 'Mixed', 'Mastered'];
 const YOUTUBE = [
   // { url: 'https://youtu.be/VIDEO_ID', title: 'Video title', artist: 'Artist', credits: ['Shot', 'Edited'], body: 'Sony a7 III', lens: '...', note: 'One line on the shoot.' },
-  { url: 'https://www.youtube.com/watch?v=QgqKJ08Eueo', title: 'Automatic', artist: 'King J ft. Fhat Mak, D. Love & Trapp', credits: ALL_IN,
-    note: 'Official music video. From the production to the final export, every stage came out of King J Production.' },
   { url: 'https://www.youtube.com/watch?v=PH3pu0UZK5U', title: "Tippin'", artist: 'D. Love ft. Puntin', credits: ALL_IN,
     note: 'Official music video. Produced, recorded, mixed and mastered the record, then shot and cut the video.' },
   { url: 'https://www.youtube.com/watch?v=HhvcTp16Bb0', title: 'Brain', artist: 'D. Love', credits: ALL_IN,
     note: 'Music video. Song and visuals both built end to end in house.' },
+  { url: 'https://www.youtube.com/watch?v=QgqKJ08Eueo', title: 'Automatic', artist: 'King J ft. Fhat Mak, D. Love & Trapp', credits: ALL_IN,
+    note: 'My first music video, and still my favorite song. From the production to the final export, every stage came out of King J Production.' },
 ];
 
 const MEDIA = [
