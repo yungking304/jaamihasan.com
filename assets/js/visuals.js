@@ -3,8 +3,15 @@
    or add a YouTube link to YOUTUBE. Everything on the page is built from these two lists. */
 
 // YouTube: paste the video link (or just its ID). Everything else is optional.
+const ALL_IN = ['Shot', 'Edited', 'Produced', 'Recorded', 'Mixed', 'Mastered'];
 const YOUTUBE = [
-  // { url: 'https://youtu.be/VIDEO_ID', title: 'Video title', role: 'Shot & edited', body: 'Sony a7 III', lens: 'Sony FE 28-75mm f/2.8', note: 'One line on the shoot.' },
+  // { url: 'https://youtu.be/VIDEO_ID', title: 'Video title', artist: 'Artist', credits: ['Shot', 'Edited'], body: 'Sony a7 III', lens: '...', note: 'One line on the shoot.' },
+  { url: 'https://www.youtube.com/watch?v=QgqKJ08Eueo', title: 'Automatic', artist: 'King J ft. Fhat Mak, D. Love & Trapp', credits: ALL_IN,
+    note: 'Official music video. From the production to the final export, every stage came out of King J Production.' },
+  { url: 'https://www.youtube.com/watch?v=PH3pu0UZK5U', title: "Tippin'", artist: 'D. Love ft. Puntin', credits: ALL_IN,
+    note: 'Official music video. Produced, recorded, mixed and mastered the record, then shot and cut the video.' },
+  { url: 'https://www.youtube.com/watch?v=HhvcTp16Bb0', title: 'Brain', artist: 'D. Love', credits: ALL_IN,
+    note: 'Music video. Song and visuals both built end to end in house.' },
 ];
 
 const MEDIA = [
@@ -83,13 +90,21 @@ if (yts.length) {
   $('#ytGrid').innerHTML = yts.map((y, i) => `
     <div class="card-w reveal" data-delay="${i % 2}">
       <button class="tile-v yt" data-yt="${esc(y.vid)}" aria-label="Play ${esc(y.title || 'video')} on YouTube">
-        <img src="https://i.ytimg.com/vi/${esc(y.vid)}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(y.vid)}/hqdefault.jpg'">
+        <img src="https://i.ytimg.com/vi/${esc(y.vid)}/maxresdefault.jpg" alt="" loading="lazy" data-ytthumb>
         <span class="corners"></span><span class="ytlogo"></span>
-        <span class="hud top"><span class="rec">YOUTUBE</span>${y.role ? `<span class="badge">${esc(y.role)}</span>` : ''}</span>
+        <span class="hud top"><span class="rec">YOUTUBE</span>${y.credits && y.credits.length >= 6 ? '<span class="badge">Song + video · end to end</span>' : y.role ? `<span class="badge">${esc(y.role)}</span>` : ''}</span>
       </button>
-      <div class="meta"><h3>${esc(y.title || '')}</h3>${y.body ? `<small>${esc(shortBody(y.body))}${y.lens ? ' · ' + esc(y.lens) : ''}</small>` : ''}</div>
-      ${y.note ? `<p class="sp-note" style="margin-top:8px">${esc(y.note)}</p>` : ''}
+      <div class="meta"><h3>${esc(y.title || '')}${y.artist ? ` <span class="artist">${esc(y.artist)}</span>` : ''}</h3>${y.body ? `<small>${esc(shortBody(y.body))}${y.lens ? ' · ' + esc(y.lens) : ''}</small>` : ''}</div>
+      ${y.credits ? `<div class="chips-s credits">${y.credits.map(c => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
+      ${y.note ? `<p class="sp-note" style="margin-top:10px">${esc(y.note)}</p>` : ''}
     </div>`).join('');
+  // YouTube serves a grey 120px placeholder (not an error) when there's no HD thumbnail
+  document.querySelectorAll('[data-ytthumb]').forEach(img => {
+    const fallback = () => { if (!img.src.includes('hqdefault')) img.src = img.src.replace('maxresdefault', 'hqdefault'); };
+    img.addEventListener('error', fallback);
+    img.addEventListener('load', () => { if (img.naturalWidth <= 120) fallback(); });
+    if (img.complete && img.naturalWidth && img.naturalWidth <= 120) fallback();
+  });
   document.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
     if (b.querySelector('iframe')) return;
     b.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
