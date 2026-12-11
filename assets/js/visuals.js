@@ -59,18 +59,14 @@ const MEDIA = [
     note: 'Composed through the mirror, with focus on the reflection and her shoulder left soft in the foreground.',
     src: 'assets/visuals/photos/dsc00236.jpg', thumb: 'assets/visuals/photos/dsc00236-sm.jpg', w: 4000, h: 6000,
     body: 'Sony a7 III', sensor: 'Full frame', lens: 'Tamron 28-75mm F2.8 Di III', focal: 75, focal35: 75, aperture: 4, shutter: '1/160', iso: 250, date: '2023-07-29' },
-  { type: 'photo', id: 'dsc00077', title: 'The Lineup',
+  { type: 'photo', id: 'dsc00077', title: 'The Lineup', half: true,
     note: 'Three-person group on the waterfront, backlit with the sun behind the trees, exposed for skin.',
     src: 'assets/visuals/photos/dsc00077.jpg', thumb: 'assets/visuals/photos/dsc00077-sm.jpg', w: 6000, h: 4000,
     body: 'Sony a6000', sensor: 'APS-C', lens: 'Sony FE 50mm F1.8', focal: 50, focal35: 75, aperture: 4, shutter: '1/160', iso: 200, date: '2018-10-27' },
-  { type: 'photo', id: 'dsc00169', title: 'Autumn Bench',
+  { type: 'photo', id: 'dsc00169', title: 'Autumn Bench', half: true,
     note: 'Seated duo against fall color. Short telephoto compression pulls the foliage in behind them.',
     src: 'assets/visuals/photos/dsc00169.jpg', thumb: 'assets/visuals/photos/dsc00169-sm.jpg', w: 6000, h: 4000,
     body: 'Sony a6000', sensor: 'APS-C', lens: 'Sony FE 50mm F1.8', focal: 50, focal35: 75, aperture: 4, shutter: '1/160', iso: 160, date: '2018-11-23' },
-  { type: 'photo', id: 'dsc00462', title: 'Checkerboard',
-    note: 'Event photo booth in available light: wide open at f/2.8, 1/40 handheld, ISO 640 to keep the skin clean.',
-    src: 'assets/visuals/photos/dsc00462.jpg', thumb: 'assets/visuals/photos/dsc00462-sm.jpg', w: 6000, h: 4000,
-    body: 'Sony a7 III', sensor: 'Full frame', lens: 'Tamron 28-75mm F2.8 Di III', focal: 34, focal35: 34, aperture: 2.8, shutter: '1/40', iso: 640, date: '2023-12-09' },
 ];
 
 // Flat vs graded: each file stacks the flat frame (top) over the graded frame (bottom).
@@ -174,7 +170,7 @@ $('#moGrid').innerHTML = videos.map((v, i) => `
 
 // first landscape is featured wide; portraits stand tall beside it
 $('#stGrid').innerHTML = photos.map((p, i) => `
-  <div class="card-w reveal ${p.h > p.w ? 'tall' : i === 0 || p.feature ? 'feat' : ''}" data-delay="${i % 2}">
+  <div class="card-w reveal ${p.h > p.w ? 'tall' : i === 0 || p.feature ? 'feat' : p.half ? 'half' : ''}" data-delay="${i % 2}">
     <button class="tile-v" data-i="${MEDIA.indexOf(p)}" aria-label="Open ${esc(p.title)}">
       <img src="${p.thumb}" alt="${esc(p.title)}" width="${p.w}" height="${p.h}" loading="lazy">
       <span class="corners"></span>
