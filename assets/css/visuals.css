@@ -72,8 +72,8 @@
 
 /* flat vs graded gwipe */
 .gr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}
-.gr-grid .card-w:first-child{grid-column:1/-1}
-.gr-grid .card-w:first-child .meta h3{font-size:24px}
+.gr-grid .card-w:first-child,.gr-grid .card-w.wide{grid-column:1/-1}
+.gr-grid .card-w:first-child .meta h3,.gr-grid .card-w.wide .meta h3{font-size:24px}
 .gwipe{--x:50%;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0b0b;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;isolation:isolate}
 .gr-grid .card-w:first-child .gwipe{box-shadow:0 0 0 1px var(--gline),0 30px 80px rgba(0,0,0,.5)}
 .gwipe img,.gwipe canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}

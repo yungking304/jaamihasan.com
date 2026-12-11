@@ -87,9 +87,18 @@ const GRADES = [
   { id: 'c0353', title: 'Details', src: 'assets/visuals/grade/c0353.mp4', poster: 'assets/visuals/grade/c0353.jpg',
     format: '1080p', fps: '119.88p', slow: '5× slow motion', date: '2022-06-11',
     note: 'Low-key insert of hands, rings and the watch, with the warm edge light kept and the black shirt left to go to black.' },
+  { id: 'c0004', title: 'Shark Hood', wide: true, src: 'assets/visuals/grade/c0004.mp4', poster: 'assets/visuals/grade/c0004.jpg',
+    format: '1080p', fps: '119.88p', slow: '5× slow motion', date: '2022-01-09',
+    note: "Overcast court shot in HLG, not S-Log, so it's a hand grade instead of the LUT: more contrast and saturation so the red camo jumps off the grey sky." },
   { id: 'c0008', title: 'Skyline', src: 'assets/visuals/grade/c0008.mp4', poster: 'assets/visuals/grade/c0008.jpg',
     format: '1080p', fps: '119.88p', slow: '5× slow motion', date: '2026-02-15',
     note: 'Performance against the downtown skyline. The flat file holds the clouds; the grade gives the city its contrast back.' },
+  { id: 'c0005', title: 'Hat & Flannel', src: 'assets/visuals/grade/c0005.mp4', poster: 'assets/visuals/grade/c0005.jpg',
+    format: '1080p', fps: '119.88p', slow: '5× slow motion', date: '2023-01-28',
+    note: 'Interview-style portrait on a grey seamless. Lifted a touch before the LUT so the skin stays open while the backdrop gains depth.' },
+  { id: 'c0137', title: 'The Cake', src: 'assets/visuals/grade/c0137.mp4', poster: 'assets/visuals/grade/c0137.jpg',
+    format: '4K', fps: '29.97p', date: '2024-04-06',
+    note: 'Slow tilt down a wedding cake in a dark reception hall. The flat file is murky; the grade brings out the cream and blush in the flowers.' },
   { id: 'c0389', title: 'Teal Backdrop', src: 'assets/visuals/grade/c0389.mp4', poster: 'assets/visuals/grade/c0389.jpg',
     format: '1080p', fps: '59.94p', slow: '2.5× slow motion', date: '2022-06-11',
     note: 'Single key on a painted teal backdrop for the Curvesyde Cook Up Café release.' },
@@ -183,7 +192,7 @@ $('#stGrid').innerHTML = photos.map((p, i) => `
    One <video> holds both versions stacked; a canvas draws the flat half, then the graded
    half clipped to the left of the handle, so the two can never drift out of sync. */
 $('#grGrid').innerHTML = GRADES.map((g, i) => `
-  <div class="card-w reveal" data-delay="${i % 2}">
+  <div class="card-w reveal${g.wide ? ' wide' : ''}" data-delay="${i % 2}">
     <div class="gwipe" data-g="${i}" style="--x:50%">
       <img class="gwipe-poster" src="${g.poster}" alt="${esc(g.title)}: flat on the right, graded on the left" loading="lazy">
       <canvas aria-hidden="true"></canvas>
