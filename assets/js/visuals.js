@@ -53,6 +53,32 @@ const MEDIA = [
     body: 'Sony a6000', sensor: 'APS-C', lens: 'Sony FE 50mm F1.8', focal: 50, focal35: 75, aperture: 4, shutter: '1/160', iso: 160, date: '2018-11-23' },
 ];
 
+// Flat vs graded: each file stacks the flat frame (top) over the graded frame (bottom).
+// Make new ones with tools/make_grade_pair.py. All shot on the a7 III in a flat picture profile.
+const GRADES = [
+  { id: 'c0343-2', title: 'Vocal Session', src: 'assets/visuals/grade/c0343-2.mp4', poster: 'assets/visuals/grade/c0343-2.jpg',
+    format: '1080p', fps: '59.94p', slow: '2.5× slow motion', date: '2022-04-02',
+    note: 'Warm practicals in the booth. The grade pulls the shadows down and lets skin and the exit sign carry the color.' },
+  { id: 'c0338', title: 'The Window', src: 'assets/visuals/grade/c0338.mp4', poster: 'assets/visuals/grade/c0338.jpg',
+    format: '4K', fps: '23.976p', date: '2022-06-11',
+    note: 'Hard backlight through sheer curtains. Flat keeps the window from clipping; the grade turns him into a silhouette.' },
+  { id: 'c0015', title: 'Lowrider & Mural', src: 'assets/visuals/grade/c0015.mp4', poster: 'assets/visuals/grade/c0015.jpg',
+    format: '1080p', fps: '119.88p', slow: '5× slow motion', date: '2023-02-04',
+    note: 'Midday sun at a car show. The grade adds density to the sky and sits the baby-blue paint back into a film palette.' },
+  { id: 'c0159', title: 'Neon Slingshots', src: 'assets/visuals/grade/c0159.mp4', poster: 'assets/visuals/grade/c0159.jpg',
+    format: '4K', fps: '29.97p', date: '2024-04-13',
+    note: 'Night tracking shot lit only by the bikes. Lifted a touch before the LUT so the underglow holds without crushing the street.' },
+  { id: 'c0353', title: 'Details', src: 'assets/visuals/grade/c0353.mp4', poster: 'assets/visuals/grade/c0353.jpg',
+    format: '1080p', fps: '119.88p', slow: '5× slow motion', date: '2022-06-11',
+    note: 'Low-key insert of hands, rings and the watch, with the warm edge light kept and the black shirt left to go to black.' },
+  { id: 'c0008', title: 'Skyline', src: 'assets/visuals/grade/c0008.mp4', poster: 'assets/visuals/grade/c0008.jpg',
+    format: '1080p', fps: '119.88p', slow: '5× slow motion', date: '2026-02-15',
+    note: 'Performance against the downtown skyline. The flat file holds the clouds; the grade gives the city its contrast back.' },
+  { id: 'c0389', title: 'Teal Backdrop', src: 'assets/visuals/grade/c0389.mp4', poster: 'assets/visuals/grade/c0389.jpg',
+    format: '1080p', fps: '59.94p', slow: '2.5× slow motion', date: '2022-06-11',
+    note: 'Single key on a painted teal backdrop for the Curvesyde Cook Up Café release.' },
+];
+
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -111,6 +137,7 @@ if (yts.length) {
   }));
 }
 $('#motion .n').textContent = String(n++).padStart(2, '0');
+$('#color .n').textContent = String(n++).padStart(2, '0');
 $('#stills .n').textContent = String(n).padStart(2, '0');
 
 $('#moGrid').innerHTML = videos.map((v, i) => `
@@ -135,6 +162,74 @@ $('#stGrid').innerHTML = photos.map((p, i) => `
       <span class="hud bot"><span class="g">${esc(shortBody(p.body))}</span><span>${p.focal}mm</span><span>${fNum(p.aperture)}</span><span>${esc(p.shutter)}</span><span>ISO ${p.iso}</span></span>
     </button>
   </div>`).join('');
+
+/* ---------- flat vs graded gwipe ----------
+   One <video> holds both versions stacked; a canvas draws the flat half, then the graded
+   half clipped to the left of the handle, so the two can never drift out of sync. */
+$('#grGrid').innerHTML = GRADES.map((g, i) => `
+  <div class="card-w reveal" data-delay="${i % 2}">
+    <div class="gwipe" data-g="${i}" style="--x:50%">
+      <img class="gwipe-poster" src="${g.poster}" alt="${esc(g.title)}: flat on the right, graded on the left" loading="lazy">
+      <canvas aria-hidden="true"></canvas>
+      <video muted playsinline loop preload="none" data-src="${g.src}"></video>
+      <span class="corners"></span>
+      <span class="hud top"><span class="rec">${esc(g.fps)}</span><span>${i === 0 ? '<span class="badge feat-b">★ Featured</span> ' : ''}<span class="badge">${esc(g.format)}</span></span></span>
+      <span class="wl wl-l">Graded</span><span class="wl wl-r">Flat</span>
+      <div class="gwipe-line"><button class="gwipe-knob" role="slider" aria-label="Compare flat and graded: ${esc(g.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% graded"><i></i><i></i></button></div>
+    </div>
+    <div class="meta"><h3>${esc(g.title)}</h3><small>a7 III · ${esc(g.fps)}${g.slow ? ' · ' + esc(g.slow) : ''} · ${fmtDate(g.date)}</small></div>
+    <p class="sp-note" style="margin-top:8px">${esc(g.note)}</p>
+  </div>`).join('');
+
+document.querySelectorAll('.gwipe').forEach(el => {
+  const v = el.querySelector('video'), cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), knob = el.querySelector('.gwipe-knob');
+  let x = .5, ready = false, raf = 0, swept = false, dragging = false;
+  const size = () => { const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.min(1280, Math.round(r.width * d)); cv.height = Math.round(cv.width * 9 / 16); };
+  const draw = () => {
+    if (!ready) return;
+    const W = v.videoWidth, H = v.videoHeight / 2, cw = cv.width, ch = cv.height;
+    ctx.drawImage(v, 0, 0, W, H, 0, 0, cw, ch);                       // flat (top half of the file)
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, cw * x, ch); ctx.clip();
+    ctx.drawImage(v, 0, H, W, H, 0, 0, cw, ch);                        // graded (bottom half), left of the line
+    ctx.restore();
+  };
+  const loop = () => { draw(); raf = v.paused ? 0 : (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(loop)); };
+  const set = nx => {
+    x = Math.max(0, Math.min(1, nx)); el.style.setProperty('--x', (x * 100).toFixed(2) + '%');
+    el.classList.toggle('hide-l', x < .14); el.classList.toggle('hide-r', x > .86);
+    const pc = Math.round(x * 100); knob.setAttribute('aria-valuenow', pc); knob.setAttribute('aria-valuetext', pc + '% graded'); draw();
+  };
+  const load = () => { if (!v.src) { v.src = v.dataset.src; v.load(); } };
+  v.addEventListener('loadeddata', () => { ready = true; size(); el.classList.add('is-live'); draw(); });
+  v.addEventListener('play', () => { if (!raf) loop(); });
+  v.addEventListener('seeked', draw);
+  addEventListener('resize', () => { if (ready) { size(); draw(); } });
+
+  // drag anywhere on the frame
+  const at = e => { const r = el.getBoundingClientRect(); set((e.clientX - r.left) / r.width); };
+  el.addEventListener('pointerdown', e => { if (e.button) return; dragging = true; swept = true; el.setPointerCapture(e.pointerId); el.classList.add('drag'); load(); at(e); });
+  el.addEventListener('pointermove', e => { if (dragging) at(e); });
+  const up = () => { dragging = false; el.classList.remove('drag'); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  knob.addEventListener('keydown', e => {
+    const k = { ArrowLeft: -.05, ArrowRight: .05, Home: -1, End: 1 }[e.key];
+    if (k === undefined) return; e.preventDefault(); swept = true; load(); set(Math.abs(k) === 1 ? (k < 0 ? 0 : 1) : x + k);
+  });
+
+  // a one-time sweep the first time it's on screen shows people it's interactive
+  const sweep = () => {
+    if (swept || !motionOK) return; swept = true;
+    const t0 = performance.now(), path = t => t < .45 ? .5 + .4 * Math.sin(t / .45 * Math.PI / 2) : t < 1.2 ? .9 - .8 * ((t - .45) / .75) : .1 + .4 * Math.min(1, (t - 1.2) / .5);
+    const step = now => { if (dragging) return; const t = (now - t0) / 1000; set(path(t)); if (t < 1.7) requestAnimationFrame(step); else set(.5); };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { load(); if (motionOK) v.play().catch(() => {}); if (en.intersectionRatio > .55) sweep(); }
+      else v.pause();
+    }), { threshold: [0, .55], rootMargin: '200px 0px' }).observe(el);
+  } else load();
+});
 
 /* kit: built from what the files say was used */
 const kitMap = {};

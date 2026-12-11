@@ -62,6 +62,14 @@ python3 tools/add_media.py "/Volumes/Crucial X6/Portfolio/C0301.MP4" --slowmo   
 ```
 Add a `note` describing the shot. Sony video files don't record the lens, so add `lens` by hand. Keep each video under 100 MB (GitHub's limit); the helper's 1080p encode keeps a 2-minute clip near 45 MB.
 
+**Flat vs graded sliders:** pick the best few seconds of a flat-profile clip and run
+```bash
+python3 tools/make_grade_pair.py "/Volumes/Crucial X6/Portfolio/New Clips/C0338.MP4" --start 27 --end 36 \
+  --lut "/Volumes/Crucial X6/YCImaging - LUT Packs/YCImaging - Tribe LUT/Tribe_SLog2.cube" [--lift 0.6]
+```
+then add an entry to `GRADES` in `assets/js/visuals.js`. Output is silent; 50p+ footage becomes 23.976p slow motion.
+The LUT stays on the drive. It's a paid pack, so don't commit it.
+
 ## Layout
 
 ```
