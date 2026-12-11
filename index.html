@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/home.css?v=20261104d">
+<link rel="stylesheet" href="assets/projects/show.css">
+<script defer src="assets/projects/show.js"></script>
 </head>
 <body>
 <nav id="nav"><div class="wrap">
@@ -118,21 +120,43 @@
   <div class="num" data-in>04<b class="caps">Featured work</b></div>
   <h2 data-in><span class="mask"><span>Selected projects</span></span></h2>
   <div class="feat" id="feat">
-    <a class="card fcard" href="https://thecandle.io" target="_blank" rel="noopener" data-r><div class="shot candle-shot"><div class="phone" id="cphone"><div class="t">THE CANDLE · LESSON 2</div><div class="h">The breakout happened. Do you enter?</div><div class="bars" id="cbars"><i style="height:30%;background:#6b8f5e"></i><i style="height:45%;background:#a35a4f"></i><i style="height:38%;background:#6b8f5e"></i><i style="height:60%;background:#6b8f5e"></i><i style="height:52%;background:#a35a4f"></i><i style="height:80%;background:#6b8f5e"></i><i style="height:96%;background:#6b8f5e"></i></div></div></div>
+    <a class="card fcard" href="https://thecandle.io" target="_blank" rel="noopener" data-r><div class="shot lesson-view"><img src="assets/projects/practice.webp" loading="lazy" alt="The Candle’s practice chart and trading controls"></div>
       <div class="bd"><h3>The Candle</h3><p>A beginner futures-trading school: a membership site with a free trial, and a new lesson every day on YouTube, TikTok, Instagram and Facebook.</p><div class="meta"><div class="chips"><span class="chip">Education</span><span class="chip">Stripe</span><span class="chip">Video pipeline</span></div><span class="live" style="margin:0">Live</span></div></div></a>
     <a class="card fcard" href="hq-tour.html" data-r style="--d:.12s"><div class="shot hq-shot" aria-hidden="true"><div class="hqm" id="hqimg"><div class="hqd"><i style="--c:#f7c35f"></i><i style="--c:#ff8a4c"></i><i style="--c:#4fa3ff"></i><i style="--c:#5eead4"></i><i style="--c:#c4b5fd"></i></div><div class="hqg"><div class="hqc w2"><u style="width:34%"></u><s style="--w:82%"></s><s style="--w:64%;--d:.5s"></s><s style="--w:73%;--d:1s"></s></div><div class="hqc"><u style="width:48%"></u><svg viewBox="0 0 120 44" preserveAspectRatio="none"><path d="M0 36 20 32 38 34 58 24 76 26 96 14 120 8"/></svg></div><div class="hqc"><u style="width:40%"></u><svg viewBox="0 0 120 44" preserveAspectRatio="none"><path d="M0 30 18 34 36 22 54 26 74 16 92 20 120 6"/></svg></div><div class="hqc w2"><u style="width:28%"></u><p><b style="--d:0s"></b><b style="--d:.7s"></b><b style="--d:1.4s"></b></p></div></div></div></div>
       <div class="bd"><h3>Business HQ</h3><p>My own command center. One screen runs four businesses — auto-posting, lead generation, a shop, crypto testing — with alerts that catch problems before they cost anything.</p><div class="meta"><div class="chips"><span class="chip">Cloudflare</span><span class="chip">Automation</span><span class="chip">AI</span></div><span class="gold caps" style="font-size:11px;white-space:nowrap">About it →</span></div></div></a>
   </div>
+  <article class="card fcard feature-game" data-r>
+    <video muted loop playsinline controls preload="none" poster="assets/projects/grid.webp" aria-label="The Phantom Grid gameplay on level one" src="assets/projects/grid.mp4"></video>
+    <div class="bd"><span class="gold caps">Gameplay · 01</span><h3>The Phantom Grid</h3>
+    <p>Collect every gold orb, dig traps for the phantoms and find the exit. I built the original in Swift and SpriteKit, then brought all 15 levels to the browser.</p>
+    <a class="solid" href="game.html">Play in browser →</a></div>
+  </article>
 </div></section>
 
 <section id="current"><div class="wrap">
   <div class="num" data-in>05<b class="caps">Now</b></div>
   <h2 data-in><span class="mask"><span>What I'm working on</span></span></h2>
-  <div class="now">
-    <div class="card nw" data-r><div class="d"><span class="pulse"></span>Today · 6 PM</div><b>Daily lesson</b><span>The Candle, on four platforms</span></div>
-    <div class="card nw" data-r style="--d:.08s"><div class="d">This week</div><b>This portfolio</b><span>The site you're scrolling</span></div>
-    <div class="card nw" data-r style="--d:.16s"><div class="d">November</div><b>Christmas collection</b><span>Hoodies and name ornaments</span></div>
-    <div class="card nw" data-r style="--d:.24s"><div class="d">Coming soon</div><b>New beats</b><span>King J catalog</span></div>
+  <div class="card rotation" role="region" aria-label="Current projects" aria-roledescription="carousel">
+    <div class="switches">
+      <span class="caps gold" id="position">01 / 03</span>
+      <button type="button" id="back" aria-label="Previous project">←</button>
+      <button type="button" id="rotate">Pause</button>
+      <button type="button" id="forward" aria-label="Next project">→</button>
+    </div>
+    <div id="slides">
+      <a href="https://thecandle.io">
+        <div><small>Daily lessons</small><h3>The Candle</h3><p>I break futures trading down into one lesson a day, from the first contract to reading a chart.</p><strong>Explore the school ↗</strong></div>
+        <img loading="lazy" src="assets/projects/lesson.webp" alt="What are futures? A lesson inside The Candle">
+      </a>
+      <a hidden href="game.html">
+        <div><small>Browser edition</small><h3>The Phantom Grid</h3><p>From The Gate to The Nexus, each of my 15 hand-built levels gives the phantoms a new route to chase you.</p><strong>Play the game →</strong></div>
+        <img loading="lazy" src="assets/projects/grid.webp" alt="Gold and phantoms on the first level">
+      </a>
+      <a hidden href="music.html">
+        <div><small>In the studio</small><h3>King J</h3><p>I’m working on new beats for the King J catalog and preparing artwork for the next releases.</p><strong>Visit music →</strong></div>
+        <img class="record" loading="lazy" src="assets/visuals/kingj-logo.png" alt="King J">
+      </a>
+    </div>
   </div>
 </div></section>
 
@@ -142,6 +166,6 @@
 </div></div>
 <footer><div class="wrap"><div class="brand">JAAMI HASAN</div><div class="fl"><a href="about.html">About</a><a href="career.html">Resume</a><a href="https://www.linkedin.com/in/jaamihasan" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:jaamihasan89@gmail.com">Email</a></div><div>© 2026 · <a href="https://hq.jaamihasan.com" rel="nofollow noopener" title="Business HQ (private)">HQ</a></div></div></footer>
 
-<script src="assets/js/home.js?v=20261103"></script>
+<script src="assets/js/home.js?v=20261211"></script>
 </body>
 </html>

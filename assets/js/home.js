@@ -131,7 +131,7 @@ const pg=$('#phantom'),pgbox=$('#pgbox'),pgl=$('.pgl'),panel=$('.panel'),plane=$
 const pgFade=$$('.pgt,.beats,.bar'),beats=$$('.beat'),BEATS=[0,.24,.4,.54,.7,.85];
 const car=$('#career'),desk=$('#deskFrame'),tl=$('#tl'),tli=$$('#tl li');
 const heroIn=$('#heroIn'),nav=$('#nav'),climb=$('#climb'),climber=$('#climb svg'),legA=$('#legA'),legB=$('#legB');
-const mqs=$$('[data-mq]'),cphone=$('#cphone'),cbars=$('#cbars'),hqimg=$('#hqimg'),feat=$('#feat');
+const mqs=$$('[data-mq]'),hqimg=$('#hqimg'),feat=$('#feat');
 let pgP=0,caP=0,sy=scrollY,lastBeat=-1;
 const pinP=el=>clamp(-el.getBoundingClientRect().top/(el.offsetHeight-innerHeight));
 function frame(t){
@@ -185,8 +185,6 @@ function frame(t){
  const fr=feat.getBoundingClientRect();
  if(fr.top<vh&&fr.bottom>0){
   const k=clamp((vh-fr.top)/(vh+fr.height));
-  cphone.style.transform='translateY('+(70-k*110)+'px) rotate('+(-7+k*7)+'deg)';
-  cbars.style.setProperty('--b',seg(k,.16,.5).toFixed(3));
   hqimg.style.transform='translateY('+(-k*16)+'%)';
  }
  // nav marker

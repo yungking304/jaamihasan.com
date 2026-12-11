@@ -1,0 +1,31 @@
+.lesson-view,.rotation,.feature-game{background:radial-gradient(ellipse at top right,#302511,#0c0b09 72%);border-color:var(--gline)}
+.lesson-view{display:grid;place-items:center;padding:4%}
+.lesson-view img,#slides img{width:100%;border:1px solid var(--gline);border-radius:10px;box-shadow:0 14px 36px #0008}
+.lesson-view img{height:100%;min-height:0;object-fit:contain;transition:transform .6s}
+.feature-game,.rotation{margin-top:20px}
+.feature-game,#slides a:not([hidden]){display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+.feature-game video{width:100%;aspect-ratio:900/598;background:black}
+.feature-game .caps,#slides small,.switches{font:12px 'Space Mono',monospace;letter-spacing:.12em;color:var(--gold2);text-transform:uppercase}
+.feature-game h3{margin-top:12px}
+.rotation{margin-top:34px;padding:clamp(20px,4vw,54px)}
+.switches{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.switches span{margin-right:auto}
+.switches button{background:#080705;color:var(--gold2);border:1px solid var(--gline);border-radius:24px;min-width:44px;height:44px;padding:0 14px;cursor:pointer;font:inherit}
+.switches button:hover,.switches button:focus-visible{background:var(--gold);color:black}
+#slides a:not([hidden]){grid-template-columns:2fr 3fr;gap:5%;min-height:280px}
+#slides img{aspect-ratio:1.6;object-fit:contain;background:#050505}
+#slides .record{object-fit:scale-down;background:radial-gradient(circle,#483216,black 74%)}
+#slides h3{font-size:clamp(30px,3.6vw,54px);line-height:1.06;font-weight:500;margin:16px 0}
+#slides p{color:#c6bdad;line-height:1.55;margin:0 0 20px}
+#slides strong{color:var(--gold2);font-weight:500}
+@media(max-width:760px){
+ .feature-game,#slides a:not([hidden]){grid-template-columns:1fr;gap:0}
+ #slides img{grid-row:1;margin-bottom:24px}
+ #slides a>div{min-height:248px}
+ .fcard .lesson-view{height:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fcard:hover .lesson-view img{transform:scale(1.045)}
+ #slides a:not([hidden]){animation:arrive .55s ease-out}
+ @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
+}
